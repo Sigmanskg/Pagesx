@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Сделано для оценки</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 L15 8 L21 9 L17 13 L18 20 L12 17 L6 20 L7 13 L3 9 L9 8 Z" fill="currentColor"/>
+        </svg>
+        <h1>I not have enemies</h1>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Управление">
+        <label class="theme-switch" title="Переключить тему">
+          <input id="themeToggle" type="checkbox" aria-label="Переключить тему">
+          <span class="switch-track"><span class="switch-thumb" aria-hidden="true"></span></span>
+        </label>
+
+        <button id="openFilter" class="icon-btn" aria-expanded="false" aria-controls="filterPanel">Фильтры</button>
+        <button id="openSaved" class="icon-btn" aria-expanded="false" aria-controls="savedPanel">Избранное</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <h2>Мрачные истории и культовые хорроры</h2>
+          <p class="lead">Зделано для оценки сестры ✨✨</p>
+
+          <div class="hero-actions">
+            <input id="search" class="search" type="search" placeholder="Поиск: название, год, ключевое слово" aria-label="Поиск фильмов">
+            <select id="sort" class="select" aria-label="Сортировка">
+              <option value="popular">Популярные</option>
+              <option value="new">Новые</option>
+              <option value="rating">По рейтингу</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <aside id="filterPanel" class="panel filters" hidden>
+        <header class="panel-head">
+          <h3>Фильтры</h3>
+          <button class="close-btn" data-close="filterPanel" aria-label="Закрыть">✕</button>
+        </header>
+        <div class="panel-body">
+          <label>Поджанр</label>
+          <select id="genreFilter" class="select">
+            <option value="">Все</option>
+            <option value="Slasher horror">Слэшер Хорор</option>
+            <option value="psychological thriller">Психологический Триллер.</option>
+            <option value="teen horror">Подростковый Хорор</option>
+            <option value="psychological horror">Психологический Хорор</option>
+            <option value="Supernatural horror">Сверхьестественный Хорор</option>
+            <option value="thriller">Мистическая детективная составляющая</option>
+          </select>
+
+          <label>Год от</label>
+          <input id="yearFrom" type="number" min="1900" max="2100" placeholder="2000" />
+
+          <div class="panel-actions">
+            <button id="applyFilters" class="btn">Применить</button>
+            <button id="clearFilters" class="btn ghost">Сбросить</button>
+          </div>
+        </div>
+      </aside>
+
+      <aside id="savedPanel" class="panel saved" hidden>
+        <header class="panel-head">
+          <h3>Избранное</h3>
+          <button class="close-btn" data-close="savedPanel" aria-label="Закрыть">✕</button>
+        </header>
+        <div class="panel-body" id="savedList">
+          <p class="muted">Пока пусто — нажмите «В избранное» на карточке.</p>
+        </div>
+      </aside>
+
+      <section class="catalog" id="catalog" aria-live="polite">
+        <!-- Карточки добавляются скриптом -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> Powered by Dima</p>
+    </footer>
+  </div>
+
+  <template id="cardTpl">
+    <article class="card" tabindex="0">
+      <div class="poster" role="img" aria-label="Постер фильма"></div>
+      <div class="card-body">
+        <h4 class="title"></h4>
+        <p class="meta"></p>
+        <p class="desc"></p>
+        <div class="card-actions">
+          <button class="btn small watch" data-action="watch">Трейлер</button>
+          <button class="btn ghost small save" data-action="save">В избранное</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" role="document">
+      <button id="modalClose" class="close-btn" aria-label="Закрыть">✕</button>
+      <div id="modalContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
